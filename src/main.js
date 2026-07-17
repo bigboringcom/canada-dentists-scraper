@@ -20,9 +20,12 @@ const START_URLS = [
 const NOISE = ['login', 'register', 'add business', 'claim', 'write a review', 'be first', 'load more', 'home', 'privacy', 'terms'];
 let totalItems = 0;
 
+const proxyConfiguration = await Actor.createProxyConfiguration({ useApifyProxy: true });
+
 const crawler = new CheerioCrawler({
-    maxRequestRetries: 2,
-    maxConcurrency: 3,
+    proxyConfiguration,
+    maxRequestRetries: 3,
+    maxConcurrency: 2,
     async requestHandler({ $, request, enqueueLinks }) {
         if (totalItems >= maxItems) return;
 
